@@ -1,0 +1,62 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Quote.css">
+</head>
+<body>
+<div id="container">
+    <div id="box2"><h1>"Quote Generator"</h1>
+    </div>
+    <div id="main">
+
+    "Click the button to get the  new Quote"
+    
+    </div>
+
+   <button id="Btn">Get New Quote</button>
+
+
+</div>
+<script >
+
+
+
+
+let Btn = document.querySelector("#Btn");
+
+Btn.onclick =() =>{
+    let items =["“Believe in yourself.”",
+"“Dream big, start small.”",
+"“Small steps matter.”",
+"“Progress over perfection.”",
+"“Never stop learning.”",
+"“Create your own future.”",
+"“Be stronger than excuses.”","“Your future is created by what you do today.”",
+"“Stay positive, work hard, make it happen.”","“Great things never come from comfort zones.”"]
+
+
+  let div = document.querySelector("#main");
+
+    
+    let id =Math.floor(Math.random()*items.length);
+    
+    div.innerText=items[id];
+  }
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+</body>
+</html> 

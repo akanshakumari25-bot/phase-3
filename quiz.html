@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz-App</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+
+    <div id="contentbox">
+    <div id="heads"><h1>Quiz Challenge</h1></div>
+
+    <div id="maincontent"> 
+        <h3>Test your knowledge</h3>
+        <h3 id="Question"> Question:</h3>
+        <button id="opt1" class="bttns"></button>
+        
+        <button id="opt2" class="bttns"></button>
+        
+        <button id="opt3" class="bttns"></button>
+        
+        <button id="opt4" class="bttns"></button>
+    
+    
+    </div>
+    
+
+    <button id="Bntn">Start Quiz</button>
+    
+
+
+</div>
+
+
+<script>
+
+
+let Bntn = document.querySelector("#Bntn");
+
+let Quen = document.querySelector("#Question");
+
+let opt1 = document.querySelector("#opt1");
+let opt2 = document.querySelector("#opt2");
+let opt3 = document.querySelector("#opt3");
+let opt4 = document.querySelector("#opt4");
+
+let score = 0;
+
+let currentQuestion = 0;
+
+let quest = [
+
+{
+    Question : "What do you understand by HTML?",
+
+    option :[
+        "Hyper Text Markup Language",
+        "Hight text market Language",
+        "Hyper Transfer Markup Language",
+        "Home Tool Markup Language"
+    ],
+
+    Answer: "Hyper Text Markup Language"
+},
+
+{
+    Question: "What does CSS stand for?",
+
+    option :[
+        "Creative Style Sheet",
+        "Cascading Style Sheets",
+        "Computer Style Sheet",
+        "Colorful Style Sheet"
+    ],
+
+    Answer: "Cascading Style Sheets"
+},
+
+{
+    Question:"What type of language is JavaScript?",
+
+    option :[
+        "Styling Language",
+        "Database",
+        "Programming Language",
+        "Markup Language"
+    ],
+
+    Answer:"Programming Language"
+}
+
+];
+
+
+
+
+    
+
+
+function showQuestion(){
+
+    Quen.innerText = quest[currentQuestion].Question;
+
+    opt1.innerText = quest[currentQuestion].option[0];
+
+    opt2.innerText = quest[currentQuestion].option[1];
+
+    opt3.innerText = quest[currentQuestion].option[2];
+
+    opt4.innerText = quest[currentQuestion].option[3];
+}
+
+
+
+Bntn.onclick = ()=>{
+
+    showQuestion();
+}
+
+
+
+function checkAnswer(selectedOption){
+
+    if(selectedOption == quest[currentQuestion].Answer){
+
+        score++;
+
+        console.log("Correct");
+    }
+
+    else{
+
+        console.log("Wrong");
+    }
+
+    currentQuestion++;
+
+    if(currentQuestion < quest.length){
+
+        showQuestion();
+    }
+
+    else{
+
+        Quen.innerText = "Quiz Finished Your Score is " + score;
+
+        opt1.style.display = "none";
+        opt2.style.display = "none";
+        opt3.style.display = "none";
+        opt4.style.display = "none";
+    }
+}
+
+
+
+opt1.onclick = ()=>{
+
+    checkAnswer(opt1.innerText);
+}
+
+opt2.onclick = ()=>{
+
+    checkAnswer(opt2.innerText);
+}
+
+opt3.onclick = ()=>{
+
+    checkAnswer(opt3.innerText);
+}
+
+opt4.onclick = ()=>{
+
+    checkAnswer(opt4.innerText);
+}
+
+</script>
+
+
+
+
+
+
+</script>
+
+
+
+    
+</body>
+</html>

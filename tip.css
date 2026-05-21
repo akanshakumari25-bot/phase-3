@@ -1,0 +1,107 @@
+*{
+    margin: 0px;
+    padding: 0px;
+   
+
+}
+
+body{
+    display: flex;
+     justify-content: center;
+     align-items: center;
+     height: 100vh;
+}
+
+
+
+
+#box3{
+     height: 400px;
+     width : 500px;
+     background-color:white;
+     box-shadow: 3px 3px 3px;
+     border-radius: 20px;
+     background-color: azure;
+     
+
+     
+}
+
+
+
+
+#heading{
+text-align: center;
+box-shadow: 2px 2px 2px;
+margin: px;
+padding: 10px;
+font-size: 25px;
+background-color: rgb(210, 170, 229);
+width: 96%;
+border-radius: 10px;
+
+
+}
+
+
+.inputbox{
+    height: 18px;
+    width:410px;
+    margin-left:30px;
+    margin-top: 20px;
+    padding: 10px;
+    box-shadow: 3px 3px 3px;
+    border-radius: 8px;
+    font-size: medium;
+   
+  
+    color: black;
+   
+    
+}
+
+   /* #opt{
+    height:35px;
+    width:343px;
+    margin-top :15px;
+    margin-left:20px;
+    border: 2px sold black;
+    box-shadow: 3px 3px 3px;
+    border-radius: 8px;
+   
+   
+  
+   } */
+
+
+
+   #Bttn{
+    
+    text-align: center;
+    height: 35px;
+    width: 150px;
+    margin-left: 180px;
+    margin-top:25px;
+    border-radius:10px;
+    font-size: large;
+    font-weight: 700;
+    background: linear-gradient(to right, #6D4AFF, #E45ACB);
+
+
+
+   }
+#Bttn:hover{
+box-shadow: 0px 0px 15px rgb(228, 172, 228);
+border: 2px solid white;
+cursor: pointer;
+
+}
+
+   h3{
+    margin-left: 30px;
+    margin-top: 10px;
+   }
+
+   #header{
+    margin-left: 150px;
+   }

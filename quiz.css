@@ -4,7 +4,7 @@
 }
 
 body{
-    background-color: rgb(219, 192, 243);
+    background-color: white;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -12,16 +12,27 @@ body{
 #contentbox{
    height:500px;
    width: 600px;
-   background-color: rgb(163, 232, 236);
-   box-shadow: 4px 4px 4px;
-   border-radius: 8px;
+    background-color: azure;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+    border-radius: 8px;
+   padding: 2px;
+
 
 }
+
+#contentbox:hover{
+     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+
+
+
+   
+}
+
+
 #heads{
 
     text-align: center;
     padding: 10px;
-    background-color: aqua;
     box-shadow: 4px 4px 4px;
     border-radius: 8px;
 
@@ -32,10 +43,15 @@ body{
   width: 200px;
   box-shadow: 4px 4px 4px;
   border-radius: 8px;
-  background-color: rgb(225, 159, 112);
+background: linear-gradient(45deg, #ff4ecd, #7b2ff7);
   margin-top: 50px;
-  margin-left: 195px;
+  margin-left: 155px;
   font-size: larger;
+
+}
+
+#Bntn:hover{
+        color: white;
 
 }
 
@@ -43,15 +59,90 @@ body{
 
  height: 300px;
  width: 500px;
- background-color: aquamarine;
  margin-left: 53px;
  margin-top: 30px;
-
+ 
 }
 
+
+
 .bttns{
-height: 35px;
+height: 40px;
 width: 420px;
 margin-top: 20px;
 margin-left: 40px;
+border-radius: 8px;
+}
+
+.bttns:hover{
+    box-shadow: 3px 3px 3px;
+}
+
+
+#StartScreen{
+    text-align: center;
+    margin-top: 90px;
+    font-weight: 900;
+}
+
+#Quiz1{
+    text-align: center;
+    padding-top: 20PX;
+    border-radius: 8px;
+    box-shadow: 3px 3px 3px;
+    width: 520px;
+    margin-left: 40px;
+    padding-bottom: 20px;
+    background: linear-gradient(45deg, #ff4ecd, #7b2ff7);
+
+    
+    
+}
+
+
+#startTest{
+    height: 50px;
+    width: 200px;
+    margin-top :80px; 
+    border-radius: 8px;
+    box-shadow: 4px 4px 4px;
+    font-size: larger;
+    background-color:white;
+    color: black;
+    background: linear-gradient(45deg, #6a11cb, #2575fc);
+
+    
+
+}
+
+#startTest:hover{
+    
+    
+    color: white;
+}
+
+
+#finishline{
+    margin-top: 90px;
+    margin-left: 110px;
+    
+
+}
+
+#showscore{
+
+    margin-top: 40px;
+    margin-left: 140px;
+}
+
+
+#restartbtn{
+    height: 35px;
+    width: 120px;
+    margin-left: 190px;
+    margin-top: 60px;
+    border-radius: 6px;
+    box-shadow:3px 3px 3px;
+    font-size: 16px;
+    background: linear-gradient(45deg, #6a11cb, #2575fc);
 }

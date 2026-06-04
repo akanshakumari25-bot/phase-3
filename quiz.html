@@ -8,11 +8,23 @@
 </head>
 <body>
 
-    <div id="contentbox">
-    <div id="heads"><h1>Quiz Challenge</h1></div>
+  <div id="headers">
 
-    <div id="maincontent"> 
-        <h3>Test your knowledge</h3>
+    
+
+    
+    <div id="contentbox">
+
+        <h1 id="Quiz1"> 🚀Quiz Challenge 🚀 </h1>
+        <div id="StartScreen"><h2>Start Quiz 🧠</h2>
+           <h2>✨Test your knowledge✨</h2>
+
+        <button id="startTest">Start Test 
+        </button>
+    </div>
+
+    <div id="maincontent" style="display: none;"> 
+        
         <h3 id="Question"> Question:</h3>
         <button id="opt1" class="bttns"></button>
         
@@ -21,12 +33,14 @@
         <button id="opt3" class="bttns"></button>
         
         <button id="opt4" class="bttns"></button>
+
+            <button id="Bntn">Next </button>
+
     
     
     </div>
     
 
-    <button id="Bntn">Start Quiz</button>
     
 
 
@@ -45,14 +59,17 @@ let opt2 = document.querySelector("#opt2");
 let opt3 = document.querySelector("#opt3");
 let opt4 = document.querySelector("#opt4");
 
+
+
 let score = 0;
 
 let currentQuestion = 0;
 
 let quest = [
 
+
 {
-    Question : "What do you understand by HTML?",
+    Question : "Question1:What do you understand by HTML?",
 
     option :[
         "Hyper Text Markup Language",
@@ -65,7 +82,7 @@ let quest = [
 },
 
 {
-    Question: "What does CSS stand for?",
+    Question: "Question2:What does CSS stand for?",
 
     option :[
         "Creative Style Sheet",
@@ -78,7 +95,7 @@ let quest = [
 },
 
 {
-    Question:"What type of language is JavaScript?",
+    Question:"Question3:What type of language is JavaScript?",
 
     option :[
         "Styling Language",
@@ -88,15 +105,58 @@ let quest = [
     ],
 
     Answer:"Programming Language"
-}
+},
+{
+    Question: "Question4:Which HTML tag is used to create a hyperlink?",
+
+    option : [
+        "<link>",
+        "<a>",
+        "<href>",
+        "<url>"
+    ],
+
+    Answer: "<a>"
+},
+
+{
+    Question: "Question5:Which keyword is used to declare a variable ?",
+
+    option: [
+        "var",
+        "var",
+        "var",
+        "var"
+    ],
+
+    Answer: "var"
+},
+
+
+
 
 ];
 
 
 
 
-    
 
+let StartScreen = document.getElementById("StartScreen");
+let startTest= document.getElementById("startTest");
+let contentbox= document.getElementById("contentbox");
+let maincontent= document.getElementById("maincontent");
+
+
+
+
+startTest.onclick = function(){
+     contentbox.style.display="block"
+     StartScreen.style.display ="None"
+     maincontent.style.display="block"
+   
+    
+showQuestion()
+}
 
 function showQuestion(){
 
@@ -109,79 +169,67 @@ function showQuestion(){
     opt3.innerText = quest[currentQuestion].option[2];
 
     opt4.innerText = quest[currentQuestion].option[3];
+
+
 }
 
+let options =[opt1,opt2,opt3,opt4];
+let selectedAnswer ="";
 
+options.forEach(function(btn){
+       btn.onclick=function(){
+         selectedAnswer = btn.innerText;
 
-Bntn.onclick = ()=>{
+       
+       options.forEach(function(b){
+        b.style.backgroundColor = "";
+       });
 
-    showQuestion();
-}
+       btn.style.backgroundColor = "lightblue";
+    }
+});
 
+ Bntn.onclick =function(){
 
-
-function checkAnswer(selectedOption){
-
-    if(selectedOption == quest[currentQuestion].Answer){
-
-        score++;
-
-        console.log("Correct");
+    if(!selectedAnswer){
+        alert("⚠️ Please select an option first!")
+        return;
     }
 
-    else{
-
-        console.log("Wrong");
+    if(selectedAnswer == quest[currentQuestion].Answer){
+        score++
     }
-
     currentQuestion++;
+    selectedAnswer="";
+ 
 
-    if(currentQuestion < quest.length){
+ options.forEach(function(btn){
 
-        showQuestion();
-    }
+   btn.style.backgroundColor="";
 
-    else{
+ });
 
-        Quen.innerText = "Quiz Finished Your Score is " + score;
 
-        opt1.style.display = "none";
-        opt2.style.display = "none";
-        opt3.style.display = "none";
-        opt4.style.display = "none";
-    }
+
+if(currentQuestion < quest.length){
+    showQuestion();
+    
+}else{
+    maincontent.innerHTML="<h1 id='finishline'>🎉 Quiz Finished 🎉</h1>"
+    +"<h2 id='showscore'>✨ Your Score: " + score + "/" + quest.length + " ✨</h2>"+
+    "<button id='restartbtn'>Restart</button>";
+    
+document.getElementById("restartbtn").addEventListener("click",function(){
+         location.reload();
+})
+    };
+    
 }
+ 
+    
 
 
-
-opt1.onclick = ()=>{
-
-    checkAnswer(opt1.innerText);
-}
-
-opt2.onclick = ()=>{
-
-    checkAnswer(opt2.innerText);
-}
-
-opt3.onclick = ()=>{
-
-    checkAnswer(opt3.innerText);
-}
-
-opt4.onclick = ()=>{
-
-    checkAnswer(opt4.innerText);
-}
-
-</script>
-
-
-
-
-
-
-</script>
+  </script>
 
 
 
